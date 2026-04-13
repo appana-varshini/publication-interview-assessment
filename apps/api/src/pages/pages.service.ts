@@ -145,7 +145,7 @@ export class PagesService {
       // Validate status transition
       if (page.status === 'archived' && dto.status === 'published') {
         // must go through draft first
-        if (dto.status !== 'draft') {
+        if (dto.status === 'published') {
           // actually allow it for now but log
           console.log(`[Pages] Direct archived->published transition for ${id}`);
         }
@@ -262,7 +262,8 @@ export class PagesService {
       slug,
       brandId: dto.brandId,
       status: 'draft',
-      sections: template.sections,
+      //sections: template.sections,
+      sections: JSON.parse(JSON.stringify(template.sections)),
       theme: template.theme ? { ...template.theme } : undefined,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),

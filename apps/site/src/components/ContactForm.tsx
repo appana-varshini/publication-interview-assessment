@@ -20,6 +20,14 @@ export function ContactForm({ pageId, brandId, brandName, accentColor = '#1a1a2e
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
+  const params = new URLSearchParams(window.location.search);
+
+  const utm = {
+    utm_source: params.get("utm_source"),
+    utm_medium: params.get("utm_medium"),
+    utm_campaign: params.get("utm_campaign"),
+  };
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
@@ -43,6 +51,7 @@ export function ContactForm({ pageId, brandId, brandName, accentColor = '#1a1a2e
           investmentRange: investmentRange || undefined,
           source: 'contact-form',
           submittedAt: new Date().toISOString(),
+          ...utm,
         },
       });
       setSubmitted(true);
